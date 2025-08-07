@@ -1,0 +1,114 @@
+# Challenge Técnico - QA Automation (API Testing con Pytest)
+
+Este proyecto contiene la resolución del challenge técnico para automatización de pruebas sobre una API REST utilizando **Pytest**, siguiendo el patrón **POM (Page Object Model)** adaptado a testing de APIs.
+
+---
+
+## 📅 Requisitos del challenge
+
+* Usar **pytest** como framework de testing.
+* Implementar el modelo **POM**.
+* Probar el campo `personId` de forma **dinámica**.
+* Incluir:
+
+  * Happy Path (caso exitoso)
+  * Sad Path (caso con error esperado)
+* Separación clara del código por responsabilidades.
+
+---
+
+## 📁 Estructura del proyecto
+
+```
+api_test_challenge/
+├── conftest.py                    # Fixture global para la API
+├── pages/
+│   └── import_api.py           # Clase que encapsula la lógica del request (POM)
+├── test/
+│   ├── test_import.py          # Prueba Happy Path
+│   ├── test_import_2.py        # Prueba Sad Path
+│   └── test_demo_public_api.py # Test de fallback con API pública
+├── requirements.txt               # Dependencias del entorno
+└── README.md                      # Documentación (este archivo)
+```
+
+---
+
+## ✅ Implementación obligatoria
+
+| Requisito                               | Estado     |
+| --------------------------------------- | ---------- |
+| Uso correcto de Pytest                  | ✅ Cumplido |
+| Separación del modelo POM               | ✅ Cumplido |
+| `personId` dinámico                     | ✅ Cumplido |
+| Happy path (caso exitoso)               | ✅ Cumplido |
+| Sad path (error esperado)               | ✅ Cumplido |
+| Buenas prácticas (nombres, comentarios) | ✅ Cumplido |
+
+---
+
+## ✨ Extras opcionales implementados
+
+| Extra opcional                                   | Estado     | Detalles                                                     
+| ------------------------------------------------ | ---------- | ------------------------------------------------------------ 
+| Logs o impresión clara de resultados             | Cumplido | Se usan `print()` y `logging.info()` / `warning()`           
+| Validación de status code y mensaje de respuesta | Cumplido | Se valida `status_code`, y el JSON si está disponible        
+| Uso de fixtures para auth o setup                | Cumplido | Implementado en `conftest.py` con `api_client`               
+| Validación contra DB                             
+
+---
+
+## 💡 Otros extras agregados
+
+* ❌ Test de fallback con una **API pública** (`jsonplaceholder.typicode.com`) para demostrar funcionamiento aún si el endpoint real está caído.
+* ⌛ Validación de **tiempo de respuesta** (< 2s).
+* 🛋️ Parametrización de casos de prueba con `@pytest.mark.parametrize`.
+
+---
+
+## 🚀 Ejecución
+
+### Requisitos:
+
+* Python 3.10+
+* Activar entorno virtual:
+
+```bash
+venv\Scripts\activate
+```
+
+### Instalar dependencias:
+
+```bash
+pip install -r requirements.txt
+```
+
+### Ejecutar todos los tests:
+
+```bash
+pytest test/ -v
+```
+
+### Generar reporte HTML (si instalaste pytest-html):
+
+```bash
+pytest test/ --html=report.html
+```
+
+---
+
+## 🔐 Notas importantes
+
+* El endpoint `https://api.test.worldsys.ar/import` no está actualmente disponible. Por lo tanto, las pruebas fallan por error de resolución DNS.
+* Se incluyó una prueba alternativa usando una API pública para mostrar el correcto funcionamiento del framework.
+* Se dejó comentado un ejemplo de validación contra base de datos para demostrar conocimiento.
+
+---
+
+## 📄 Autor
+
+**Franco Sosa**
+
+---
+
+
